@@ -1,7 +1,8 @@
 """OmniEVIE's bidirectional dense attention and causal DeltaNet backbone."""
+
 import mlx.core as mx
 import mlx.nn as nn
-from mlx_vlm.models.qwen3_5 import Model as QwenModel, ModelConfig
+from mlx_vlm.models.qwen3_5 import Model as QwenModel
 
 
 class Model(QwenModel):
