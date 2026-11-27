@@ -1,0 +1,7 @@
+omnievie-mlx
+Copyright (c) 2026 Xylolabs Inc. Licensed under the MIT License (LICENSE).
+
+src/omnievie_mlx/gate.py is a port of the query gate in Tencent's OmniEVIE
+(https://github.com/Tencent/OmniEVIE), Copyright (C) 2026 Tencent, licensed under
+the Apache License, Version 2.0 (LICENSE-APACHE-2.0; https://www.apache.org/licenses/LICENSE-2.0).
+Changes: rewritten for MLX arrays; same features, weights and normalization.
