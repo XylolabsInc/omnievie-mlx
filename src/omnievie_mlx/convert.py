@@ -66,6 +66,7 @@ def convert(source, out, bits=0, group=64, embed=False):
         remapped[key] = value
     weights = model.sanitize(remapped)
     model.load_weights(list(weights.items()), strict=True)
+    del remapped, weights
     if bits or embed:
         quantize_model(model, bits, group, embed)
         config['quantization'] = {'bits': bits or 8, 'group_size': group, 'mode': 'affine'}
