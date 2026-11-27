@@ -30,7 +30,13 @@ def make_model(config):
 
 
 def quantize_model(model, bits, group, embed=False, weights=None):
+    if group <= 0:
+        raise ValueError('quantization group size must be positive')
     def predicate(path, module):
+        if path == 'language_model.model.embed_tokens' and (embed or (weights is not None and path + '.scales' in weights)):
+            width = module.weight.shape[-1]
+            if width % group:
+                raise ValueError(f'embedding width {width} is not divisible by group size {group}')
         if weights is not None:
             return ({'bits': 8, 'group_size': group} if path == 'language_model.model.embed_tokens' else True) if path + '.scales' in weights else False
         if path == 'language_model.model.embed_tokens':
