@@ -41,7 +41,9 @@ def quantize_model(model, bits, group, embed=False, weights=None):
 
 
 def convert(source, out, bits=0, group=64, embed=False):
-    source, out = Path(source), Path(out)
+    source, out = Path(source).resolve(), Path(out).resolve()
+    if source == out:
+        raise ValueError('source and output directories must be different')
     config = json.loads((source / 'config.json').read_text())
     model = make_model(config)
     weights = {}
