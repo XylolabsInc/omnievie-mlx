@@ -66,9 +66,11 @@ def convert(source, out, bits=0, group=64, embed=False):
     else:
         config.pop('quantization', None)
     out.mkdir(parents=True, exist_ok=True)
-    aux = ('tokenizer.json', 'tokenizer_config.json', 'chat_template.jinja', 'processor_config.json', 'query_gate.safetensors',
-           'LICENSE.txt', 'NOTICE', 'sentence_bert_config.json', 'config.json')
-    for stale in [*out.glob('model*.safetensors'), out / 'model.safetensors.index.json', *(out / a for a in aux)]:
+    aux = ('tokenizer.json', 'tokenizer_config.json', 'special_tokens_map.json', 'added_tokens.json',
+           'vocab.json', 'merges.txt', 'tokenizer.model', 'chat_template.jinja', 'chat_template.json',
+           'processor_config.json', 'preprocessor_config.json', 'video_preprocessor_config.json',
+           'query_gate.safetensors', 'LICENSE.txt', 'NOTICE', 'sentence_bert_config.json')
+    for stale in [*out.glob('model*.safetensors'), out / 'model.safetensors.index.json', *(out / a for a in (*aux, 'config.json'))]:
         if stale.exists():
             stale.unlink()  # a reconversion must not leave shards or an index of an older one
     tensors = dict(tree_flatten(model.parameters()))
@@ -89,7 +91,7 @@ def convert(source, out, bits=0, group=64, embed=False):
     if len(shards) > 1:
         (out / 'model.safetensors.index.json').write_text(json.dumps({'metadata': {}, 'weight_map': mapping}, indent=2))
     (out / 'config.json').write_text(json.dumps(config, indent=2))
-    for name in ('tokenizer.json', 'tokenizer_config.json', 'chat_template.jinja', 'processor_config.json', 'query_gate.safetensors', 'LICENSE.txt', 'NOTICE', 'sentence_bert_config.json'):
+    for name in aux:
         if (source / name).exists():
             shutil.copy2(source / name, out / name)
 
