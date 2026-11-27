@@ -8,7 +8,8 @@ Requires Python >= 3.13, mlx-vlm >= 0.8.1 and transformers >= 5.13.
 
 ```sh
 pip install mlx-vlm "git+https://github.com/XylolabsInc/omnievie-mlx"
-# video inputs also need the video extra: "omnievie-mlx[video] @ git+https://github.com/XylolabsInc/omnievie-mlx"
+# For video inputs, install the video extra instead:
+pip install "omnievie-mlx[video] @ git+https://github.com/XylolabsInc/omnievie-mlx"
 ```
 
 ## Encode and score
