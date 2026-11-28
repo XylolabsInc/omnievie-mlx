@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.4 (2026-11-28)
+
+- A `batch_size` that is not an integer (such as `2.0`) raises `ValueError` instead of a `TypeError` from `range`.
+
 ## 0.1.3 (2026-11-28)
 
 - `batch_size` runs text-only queries and documents in padded batches.
