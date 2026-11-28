@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.3 (2026-11-28)
+
+- `batch_size` runs text-only queries and documents in padded batches.
+- The scoring example in the README stacks the MaxSim scores and reads them with one `tolist()` call instead of an `.item()` per document.
+
 ## 0.1.2 (2026-11-28)
 
 - The query-gate example in the README runs on its own and says which vectors the gate takes.
