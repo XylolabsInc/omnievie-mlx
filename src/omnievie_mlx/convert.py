@@ -161,11 +161,29 @@ def convert(source, out, bits=0, group=64, embed=False):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--hf", required=True)
-    p.add_argument("--out", required=True)
-    p.add_argument("--q-bits", type=int, choices=(0, 4, 8), default=0)
-    p.add_argument("--q-group", type=int, default=64)
-    p.add_argument("--q-embed", action="store_true")
+    p.add_argument(
+        "--hf",
+        required=True,
+        help="local directory of the Hugging Face OmniEVIE checkpoint",
+    )
+    p.add_argument(
+        "--out", required=True, help="output directory (must differ from --hf)"
+    )
+    p.add_argument(
+        "--q-bits",
+        type=int,
+        choices=(0, 4, 8),
+        default=0,
+        help="bits for the text decoder projections; 0 keeps bf16 (default: 0)",
+    )
+    p.add_argument(
+        "--q-group", type=int, default=64, help="quantization group size (default: 64)"
+    )
+    p.add_argument(
+        "--q-embed",
+        action="store_true",
+        help="also store the token embedding at 8 bits",
+    )
     a = p.parse_args()
     convert(a.hf, a.out, a.q_bits, a.q_group, a.q_embed)
 
