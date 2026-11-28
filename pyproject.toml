@@ -7,7 +7,9 @@ name = "omnievie-mlx"
 version = "0.1.1"
 description = "OmniEVIE multi-vector retrieval on MLX"
 requires-python = ">=3.13"
-license = "MIT"
+license = "MIT AND Apache-2.0"
+license-files = ["LICENSE", "LICENSE-APACHE-2.0", "NOTICE"]
+readme = "README.md"
 dependencies = ["mlx-vlm>=0.8.1", "transformers>=5.13", "pillow", "safetensors", "huggingface_hub"]
 
 [project.optional-dependencies]
