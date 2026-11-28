@@ -128,6 +128,19 @@ def test_tiny(tmp_path):
         cosine = np.sum(ref * actual, axis=-1)
         print(f"{name} min cosine: {cosine.min():.8f}")
         assert cosine.min() > 0.9999
+    # Right-padded text rows give the vectors of each row run alone.
+    rng = np.random.default_rng(5)
+    rows = [rng.integers(0, 120, n) for n in (5, 2, 7, 3)]
+    padded = np.zeros((len(rows), 7), dtype=np.int64)
+    for i, row in enumerate(rows):
+        padded[i, : len(row)] = row
+    lengths = mx.array([len(row) for row in rows])
+    batched = np.array(normalize(model(mx.array(padded), lengths=lengths)))
+    for i, row in enumerate(rows):
+        alone = np.array(normalize(model(mx.array(row[None])))[0])
+        cosine = np.sum(batched[i, : len(row)] * alone, axis=-1)
+        print(f"padded length {len(row)} min cosine: {cosine.min():.8f}")
+        assert cosine.min() > 0.9999
 
 
 def test_gate():
