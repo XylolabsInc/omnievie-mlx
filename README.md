@@ -29,13 +29,16 @@ Queries take text, an image, `{"image": image, "text": question}` or `{"video": 
 ## Query gate
 
 ```python
-from omnievie_mlx import QueryGate
+from omnievie_mlx import OmniEVIEMLX, QueryGate, maxsim
 
+model = OmniEVIEMLX.load("Xylolabs/OmniEVIE-4B-MLX-8bit")
 gate = QueryGate.load("Xylolabs/OmniEVIE-4B-MLX-8bit")
 vec, vision, aug, has_text = model.encode_query(["a red car"], truncate_dim=64, return_masks=True)[0]
 weighted = maxsim(vec, model.encode_document(["a red car in a street"], truncate_dim=64)[0],
                   gate.weights(vec, vision, aug, has_text))
 ```
+
+The gate takes the per-token unit vectors `encode_query` returns, as Tencent's own encoder hands them to its gate.
 
 ## Convert
 
@@ -43,7 +46,7 @@ weighted = maxsim(vec, model.encode_document(["a red car in a street"], truncate
 python -m omnievie_mlx.convert --hf /path/to/OmniEVIE-4B --out OmniEVIE-4B-MLX-8bit --q-bits 8 --q-embed
 ```
 
-`--q-bits 8` or `4` quantizes the text decoder's linear projections (group size 64); `--q-embed` stores the token embedding at 8 bits; the vision tower, norms and projection stay bf16. `--q-bits 0` converts without quantization.
+`--q-bits 8` or `4` quantizes the text decoder's linear projections (`--q-group N` sets the group size, default 64); `--q-embed` stores the token embedding at 8 bits; the vision tower, norms and projection stay bf16. `--q-bits 0` converts without quantization.
 
 ## License
 
