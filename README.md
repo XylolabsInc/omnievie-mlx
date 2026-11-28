@@ -15,13 +15,16 @@ pip install "omnievie-mlx[video] @ git+https://github.com/XylolabsInc/omnievie-m
 ## Encode and score
 
 ```python
+import mlx.core as mx
 from PIL import Image
 from omnievie_mlx import OmniEVIEMLX, maxsim
 
 model = OmniEVIEMLX.load("Xylolabs/OmniEVIE-4B-MLX-8bit")   # or a local directory
 q = model.encode_query(["Which model ranks first on the MMEB leaderboard?"])[0]
 docs = model.encode_document(["A text document.", Image.open("page.png")])
-scores = [maxsim(q, d).item() for d in docs]
+scores = mx.stack([maxsim(q, d) for d in docs])
+mx.eval(scores)
+scores = scores.tolist()
 ```
 
 Queries take text, an image, `{"image": image, "text": question}` or `{"video": frames}`; documents take text, an image or `{"video": frames}`. Text-to-video queries use `prompt_name="query_video"`. `truncate_dim` (64, 128, 256, 512, 1024 or 2048) keeps a renormalized prefix of each vector. Text-only inputs can be encoded in padded batches with `batch_size=8`; the default 1 runs each input on its own.
