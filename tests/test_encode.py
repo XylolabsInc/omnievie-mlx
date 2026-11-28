@@ -145,3 +145,17 @@ def test_empty_and_single_inputs(encoder, batch_size):
     same(got, encoder.encode_document([TEXTS[0]])[0])
     (got,) = encoder.encode_document([TEXTS[0]], batch_size=batch_size)
     same(got, encoder.encode_document([TEXTS[0]])[0])
+
+
+@pytest.mark.parametrize("batch_size", [2.0, 2.5, "2", None, 0, -1])
+def test_batch_size_must_be_an_integer_of_at_least_one(encoder, batch_size):
+    with pytest.raises(ValueError, match="batch_size must be"):
+        encoder.encode_document(TEXTS, batch_size=batch_size)
+    with pytest.raises(ValueError, match="batch_size must be"):
+        encoder.encode_query([], batch_size=batch_size)
+
+
+def test_batch_size_takes_numpy_integers(encoder):
+    got = encoder.encode_document(TEXTS, batch_size=np.int64(2))
+    for g, w in zip(got, encoder.encode_document(TEXTS)):
+        same(g, w)

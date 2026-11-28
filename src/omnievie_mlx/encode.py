@@ -1,4 +1,5 @@
 import json
+import operator
 import mlx.core as mx
 from PIL import Image
 from transformers.models.qwen3_vl import Qwen3VLProcessor
@@ -47,6 +48,10 @@ class OmniEVIEMLX:
             2048,
         ):
             raise ValueError("invalid Matryoshka dimension")
+        try:
+            batch_size = operator.index(batch_size)
+        except TypeError:
+            raise ValueError("batch_size must be an integer") from None
         if batch_size < 1:
             raise ValueError("batch_size must be at least 1")
         if isinstance(items, (str, Image.Image, dict)):
