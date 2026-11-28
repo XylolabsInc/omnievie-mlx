@@ -17,7 +17,7 @@ torch.set_num_threads(1)
 REF = Path(os.environ.get("OMNIEVIE_REF", "/nonexistent"))
 
 
-def test_tiny(tmp_path):
+def tiny_config():
     torch.manual_seed(13)
     config = Qwen3_5Config(
         text_config=dict(
@@ -62,6 +62,11 @@ def test_tiny(tmp_path):
     )
     config.text_config.is_causal = False
     config.is_causal = False
+    return config
+
+
+def test_tiny(tmp_path):
+    config = tiny_config()
     torch_model = Qwen3_5Model(config).eval()
     for module in torch_model.modules():
         if type(module).__name__ == "Qwen3_5Attention":
