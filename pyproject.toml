@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "omnievie-mlx"
-version = "0.1.1"
+version = "0.1.2"
 description = "OmniEVIE multi-vector retrieval on MLX"
 requires-python = ">=3.13"
 license = "MIT AND Apache-2.0"

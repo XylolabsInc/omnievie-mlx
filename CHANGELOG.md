@@ -1,13 +1,19 @@
 # Changelog
 
+## 0.1.2 (2026-11-28)
+
+- The query-gate example in the README runs on its own and says which vectors the gate takes.
+- `python -m omnievie_mlx.convert --help` describes every option; the README names `--q-group`.
+- Package metadata declares `MIT AND Apache-2.0`, ships LICENSE, LICENSE-APACHE-2.0 and NOTICE, and uses the README.
+- The 0.1.1 entry on quantization checks now says when they apply.
+
 ## 0.1.1 (2026-11-28)
 
 - `convert` refuses to write into its source directory.
 - `convert` copies every processor, tokenizer and chat-template file the source has, and clears stale copies on reconversion.
-- `convert` and `load` reject a non-positive quantization group size and an embedding width the group size does not divide.
+- When quantization is enabled, `convert` and `load` reject a non-positive group size; when the token embedding is quantized, also an embedding width the group size does not divide.
 - `convert` drops its temporary weight dictionaries once the weights are loaded.
 - The README's video install line is a runnable command.
-- Code formatted with ruff; `ruff check` and `ruff format --check` pass.
 
 ## 0.1.0 (2026-11-28)
 
