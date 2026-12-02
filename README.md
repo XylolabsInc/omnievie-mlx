@@ -41,7 +41,7 @@ weighted = maxsim(vec, model.encode_document(["a red car in a street"], truncate
                   gate.weights(vec, vision, aug, has_text))
 ```
 
-The gate takes the per-token unit vectors `encode_query` returns, as Tencent's own encoder hands them to its gate.
+The gate takes the per-token unit vectors `encode_query` returns with `truncate_dim=64`, as Tencent's own encoder hands them to its gate; `gate.weights` raises `ValueError` for any other width.
 
 ## Convert
 
@@ -49,7 +49,7 @@ The gate takes the per-token unit vectors `encode_query` returns, as Tencent's o
 python -m omnievie_mlx.convert --hf /path/to/OmniEVIE-4B --out OmniEVIE-4B-MLX-8bit --q-bits 8 --q-embed
 ```
 
-`--q-bits 8` or `4` quantizes the text decoder's linear projections (`--q-group N` sets the group size, default 64); `--q-embed` stores the token embedding at 8 bits; the vision tower, norms and projection stay bf16. `--q-bits 0` converts without quantization.
+`--q-bits 8` or `4` quantizes the text decoder's linear projections (`--q-group N` sets the group size, default 64); `--q-embed` stores the token embedding at 8 bits; the vision tower, norms and projection stay bf16. `--q-bits 0` converts without quantization, except that `--q-embed` still stores the token embedding at 8 bits.
 
 ## License
 
