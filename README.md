@@ -1,6 +1,6 @@
 # omnievie-mlx
 
-Runs [tencent/OmniEVIE-4B](https://huggingface.co/tencent/OmniEVIE-4B), a multi-vector retrieval model for text, images, visual documents and video, in MLX on top of [mlx-vlm](https://github.com/Blaizzy/mlx-vlm). It gives the same per-token vectors as the model's sentence-transformers pipeline: the Qwen3.5 backbone with bidirectional full-attention layers, the 2048-dimensional projection, per-token normalization, Matryoshka prefixes and MaxSim scoring, plus Tencent's optional query gate.
+omnievie-mlx runs [tencent/OmniEVIE-4B](https://huggingface.co/tencent/OmniEVIE-4B), a multi-vector retrieval model for text, images, visual documents and video, in MLX on top of [mlx-vlm](https://github.com/Blaizzy/mlx-vlm). It follows the model's sentence-transformers pipeline: the Qwen3.5 backbone with bidirectional full-attention layers, the 2048-dimensional projection, per-token normalization, Matryoshka prefixes and MaxSim scoring, plus Tencent's optional query gate.
 
 ## Install
 
