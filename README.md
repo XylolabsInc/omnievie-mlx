@@ -1,6 +1,6 @@
 # omnievie-mlx
 
-omnievie-mlx runs [tencent/OmniEVIE-4B](https://huggingface.co/tencent/OmniEVIE-4B), a multi-vector retrieval model for text, images, visual documents and video, in MLX on top of [mlx-vlm](https://github.com/Blaizzy/mlx-vlm). It follows the model's sentence-transformers pipeline: the Qwen3.5 backbone with bidirectional full-attention layers, the 2048-dimensional projection, per-token normalization, Matryoshka prefixes and MaxSim scoring, plus Tencent's optional query gate.
+omnievie-mlx runs [tencent/OmniEVIE-4B](https://huggingface.co/tencent/OmniEVIE-4B), a multi-vector retrieval model for text, images, visual documents and video, in MLX on top of [mlx-vlm](https://github.com/Blaizzy/mlx-vlm), with the model's Matryoshka prefixes, MaxSim scoring and Tencent's optional query gate.
 
 ## Install
 
@@ -41,7 +41,7 @@ weighted = maxsim(vec, model.encode_document(["a red car in a street"], truncate
                   gate.weights(vec, vision, aug, has_text))
 ```
 
-The gate takes the per-token unit vectors `encode_query` returns with `truncate_dim=64`, as Tencent's own encoder hands them to its gate; `gate.weights` raises `ValueError` for any other width.
+The gate takes the vectors `encode_query` returns with `truncate_dim=64`; `gate.weights` raises `ValueError` for any other width.
 
 ## Convert
 
