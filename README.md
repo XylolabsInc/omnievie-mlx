@@ -19,7 +19,7 @@
   <img alt="Python 3.13+" src="https://img.shields.io/badge/Python-3.13%2B-3776AB?logo=python&amp;logoColor=white">
   <img alt="transformers 5.13+" src="https://img.shields.io/badge/transformers-5.13%2B-FFD21E?logo=huggingface&amp;logoColor=black">
   <img alt="Model: OmniEVIE-4B" src="https://img.shields.io/badge/model-OmniEVIE--4B-555555">
-  <img alt="License: MIT + Apache-2.0" src="https://img.shields.io/badge/license-MIT%20%2B%20Apache--2.0-555555">
+  <img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-555555">
 </p>
 
 omnievie-mlx runs [tencent/OmniEVIE-4B](https://huggingface.co/tencent/OmniEVIE-4B), a multi-vector retrieval model for text, images, visual documents and video, in MLX on top of [mlx-vlm](https://github.com/Blaizzy/mlx-vlm), with the model's Matryoshka prefixes, MaxSim scoring and Tencent's optional query gate.
@@ -75,4 +75,4 @@ python -m omnievie_mlx.convert --hf /path/to/OmniEVIE-4B --out OmniEVIE-4B-MLX-8
 
 ## License
 
-MIT for this package (`LICENSE`). `gate.py` ports Tencent's OmniEVIE query gate, Copyright (C) 2026 Tencent, under the Apache License 2.0 (`LICENSE-APACHE-2.0`, `NOTICE`).
+Apache-2.0 for this package (`LICENSE`). `gate.py` ports Tencent's OmniEVIE query gate, Copyright (C) 2026 Tencent, under the Apache License 2.0 (`LICENSE-APACHE-2.0`, `NOTICE`). Weights converted from `tencent/OmniEVIE-4B` keep Tencent's Apache-2.0 license.

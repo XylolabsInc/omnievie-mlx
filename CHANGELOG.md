@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The package is licensed under Apache-2.0 instead of MIT (`license = "Apache-2.0"`); `gate.py` keeps Tencent's Apache-2.0 notice.
+
 ## 0.1.4 (2026-11-28)
 
 - A `batch_size` that is not an integer (such as `2.0`) raises `ValueError` instead of a `TypeError` from `range`.
