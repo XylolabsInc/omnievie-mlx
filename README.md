@@ -1,4 +1,26 @@
-# omnievie-mlx
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/XylolabsInc/dx-open-runtime/main/assets/xylolabs-lockup-dark.svg">
+    <img src="https://raw.githubusercontent.com/XylolabsInc/dx-open-runtime/main/assets/xylolabs-lockup.svg" alt="Xylolabs" width="360">
+  </picture>
+</p>
+
+<h1 align="center">omnievie-mlx</h1>
+
+<p align="center"><b>OmniEVIE multi-vector retrieval on MLX</b></p>
+
+<p align="center">
+  <img alt="Text and image: supported" src="https://img.shields.io/badge/text%20and%20image-supported-41B9B9">
+  <img alt="Video: with the [video] extra" src="https://img.shields.io/badge/video-%5Bvideo%5D%20extra-41B9B9">
+  <img alt="Query gate: supported" src="https://img.shields.io/badge/query%20gate-supported-41B9B9">
+  <img alt="Converter: 8-bit and 4-bit" src="https://img.shields.io/badge/converter-8--bit%20and%204--bit-41B9B9">
+  <br>
+  <img alt="mlx-vlm 0.8.1+" src="https://img.shields.io/badge/mlx--vlm-0.8.1%2B-000000?logo=apple&amp;logoColor=white">
+  <img alt="Python 3.13+" src="https://img.shields.io/badge/Python-3.13%2B-3776AB?logo=python&amp;logoColor=white">
+  <img alt="transformers 5.13+" src="https://img.shields.io/badge/transformers-5.13%2B-FFD21E?logo=huggingface&amp;logoColor=black">
+  <img alt="Model: OmniEVIE-4B" src="https://img.shields.io/badge/model-OmniEVIE--4B-555555">
+  <img alt="License: MIT + Apache-2.0" src="https://img.shields.io/badge/license-MIT%20%2B%20Apache--2.0-555555">
+</p>
 
 omnievie-mlx runs [tencent/OmniEVIE-4B](https://huggingface.co/tencent/OmniEVIE-4B), a multi-vector retrieval model for text, images, visual documents and video, in MLX on top of [mlx-vlm](https://github.com/Blaizzy/mlx-vlm), with the model's Matryoshka prefixes, MaxSim scoring and Tencent's optional query gate.
 
