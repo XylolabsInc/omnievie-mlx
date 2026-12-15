@@ -1,5 +1,5 @@
 omnievie-mlx
-Copyright (c) 2026 Jiyong Youn (Xylolabs Inc.)
+Copyright (c) 2026 Jiyong Youn (hletrd), Xylolabs Inc.
 Licensed under the Apache License, Version 2.0 (LICENSE).
 
 src/omnievie_mlx/gate.py is a port of the query gate in Tencent's OmniEVIE
