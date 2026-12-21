@@ -1,6 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.1.6 (2026-12-21)
+
+- `python -m omnievie_mlx.convert` no longer warns that `omnievie_mlx.convert` is already in `sys.modules`: the package loads `OmniEVIEMLX`, `QueryGate` and `maxsim` on first use, so `import omnievie_mlx` no longer imports MLX.
+- `omnievie_mlx.__version__` is the single version source; `pyproject.toml` reads it, and a test checks it against the installed metadata and, at a release tag, the tag.
+
+## 0.1.5 (2026-12-20)
 
 - The package is licensed under Apache-2.0 instead of MIT (`license = "Apache-2.0"`); `gate.py` keeps Tencent's Apache-2.0 notice.
 
