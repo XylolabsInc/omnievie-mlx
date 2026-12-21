@@ -39,10 +39,10 @@ uv --version               # any uv; it fetches CPython 3.13 below (pyproject: r
 df -Pk . | awk 'NR==2 {print ($4 >= 8388608) ? "disk-ok" : "need 8 GiB"}'   # disk-ok; the 8-bit model is 4.8 GiB
 ```
 
-Install release v0.1.5. The pins are what uv resolved for macOS 15 arm64 and Python 3.13 on 2026-12-21:
+Install release v0.1.6. The pins are what uv resolved for macOS 15 arm64 and Python 3.13 on 2026-12-21:
 
 ```sh
-git clone --branch v0.1.5 --depth 1 https://github.com/XylolabsInc/omnievie-mlx
+git clone --branch v0.1.6 --depth 1 https://github.com/XylolabsInc/omnievie-mlx
 cd omnievie-mlx
 uv venv --python 3.13 .venv
 uv pip install --python .venv "mlx==0.33.0" "mlx-vlm==0.8.5" "transformers==5.27.1" -e .
@@ -59,7 +59,7 @@ Tests, no model download (they need torch from the `video` extra):
 
 ```sh
 uv pip install --python .venv "torch==2.16.0" "torchvision==0.29.2" "pytest==9.2.0" -e ".[video]"
-.venv/bin/python -m pytest -q tests   # last line: 23 passed, 1 skipped in <seconds>
+.venv/bin/python -m pytest -q tests   # last line: 25 passed, 1 skipped in <seconds>
 ```
 
 Needs Apple Silicon:
@@ -73,7 +73,6 @@ Then run the encode example at the top of this page with `.venv/bin/python`. The
 Common failures:
 
 - `has no wheels with a matching platform tag` for `mlx` → macOS older than 15 or an Intel Mac; mlx 0.33.0 needs macOS 15+ on arm64.
-- `RuntimeWarning: 'omnievie_mlx.convert' found in sys.modules` on stderr → harmless; the package imports `convert` before `-m` runs it.
 - `undefined symbol: _PyThreadState_UncheckedGet` from another Python's `libtorch_python.so` → unset the `LD_LIBRARY_PATH` and `PYTHONPATH` that point at it.
 - `ModuleNotFoundError: No module named 'torch'` → tests and video inputs need `-e ".[video]"`.
 - `ValueError: query gate requires the 64-dimensional head` → encode the query with `truncate_dim=64` before `gate.weights`.
