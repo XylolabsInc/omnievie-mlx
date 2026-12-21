@@ -26,15 +26,70 @@ The 8-bit MLX export scored [80.10 nDCG@10](https://huggingface.co/Xylolabs/Omni
 
 [Hugging Face collection](https://huggingface.co/collections/Xylolabs/omnievie-6b0a5bfe9598849affeaf295) · [Xylolabs](https://xylolabs.com)
 
-## Install
+<a id="install"></a>
 
-Requires Python >= 3.13, mlx-vlm >= 0.8.1 and transformers >= 5.13.
+## Quickstart (for agents)
+
+Model runs need Apple Silicon. The install, smoke test and tests also run on Linux x86_64 with `mlx[cpu]==0.33.0` in place of `mlx==0.33.0` and torch from `https://download.pytorch.org/whl/cpu`.
 
 ```sh
-pip install mlx-vlm "git+https://github.com/XylolabsInc/omnievie-mlx"
-# For video inputs, install the video extra instead:
-pip install "omnievie-mlx[video] @ git+https://github.com/XylolabsInc/omnievie-mlx"
+uname -sm                  # Darwin arm64
+sw_vers -productVersion    # 15.0 or newer: mlx 0.33.0 has macOS wheels for 15, 26 and 27 only
+uv --version               # any uv; it fetches CPython 3.13 below (pyproject: requires-python >= 3.13)
+df -Pk . | awk 'NR==2 {print ($4 >= 8388608) ? "disk-ok" : "need 8 GiB"}'   # disk-ok; the 8-bit model is 4.8 GiB
 ```
+
+Install release v0.1.5. The pins are what uv resolved for macOS 15 arm64 and Python 3.13 on 2026-12-21:
+
+```sh
+git clone --branch v0.1.5 --depth 1 https://github.com/XylolabsInc/omnievie-mlx
+cd omnievie-mlx
+uv venv --python 3.13 .venv
+uv pip install --python .venv "mlx==0.33.0" "mlx-vlm==0.8.5" "transformers==5.27.1" -e .
+```
+
+Smoke test, no model download:
+
+```sh
+COLUMNS=80 .venv/bin/python -m omnievie_mlx.convert --help | head -1
+# usage: convert.py [-h] --hf HF --out OUT [--q-bits {0,4,8}]
+```
+
+Tests, no model download (they need torch from the `video` extra):
+
+```sh
+uv pip install --python .venv "torch==2.16.0" "torchvision==0.29.2" "pytest==9.2.0" -e ".[video]"
+.venv/bin/python -m pytest -q tests   # last line: 23 passed, 1 skipped in <seconds>
+```
+
+Needs Apple Silicon:
+
+```sh
+.venv/bin/python -c 'import mlx.core as mx; print(mx.default_device())'   # Device(gpu, 0)
+```
+
+Then run the encode example at the top of this page with `.venv/bin/python`. The first `OmniEVIEMLX.load` downloads 4.8 GiB.
+
+Common failures:
+
+- `has no wheels with a matching platform tag` for `mlx` → macOS older than 15 or an Intel Mac; mlx 0.33.0 needs macOS 15+ on arm64.
+- `RuntimeWarning: 'omnievie_mlx.convert' found in sys.modules` on stderr → harmless; the package imports `convert` before `-m` runs it.
+- `undefined symbol: _PyThreadState_UncheckedGet` from another Python's `libtorch_python.so` → unset the `LD_LIBRARY_PATH` and `PYTHONPATH` that point at it.
+- `ModuleNotFoundError: No module named 'torch'` → tests and video inputs need `-e ".[video]"`.
+- `ValueError: query gate requires the 64-dimensional head` → encode the query with `truncate_dim=64` before `gate.weights`.
+- `ValueError: source and output directories must be different` → pass `convert` an `--out` other than `--hf`.
+
+Outputs: the environment is `.venv/` in the clone. `OmniEVIEMLX.load("<repo id>")` and `QueryGate.load` download to the Hugging Face cache (`~/.cache/huggingface/hub`, or `$HF_HOME/hub`). `convert` writes to `--out`. pytest keeps temporary files in `./pytest-tmp`.
+
+### Slow start (for humans)
+
+omnievie-mlx runs Tencent's OmniEVIE-4B retrieval model on a Mac with MLX. It turns text, images and video frames into one vector per token and scores a query against documents with MaxSim.
+
+1. Use Python 3.13 or newer; the package needs mlx-vlm 0.8.1+ and transformers 5.13+.
+2. `pip install mlx-vlm "git+https://github.com/XylolabsInc/omnievie-mlx"` installs it. For video, install `"omnievie-mlx[video] @ git+https://github.com/XylolabsInc/omnievie-mlx"` instead, which adds torch and torchvision.
+3. Load `Xylolabs/OmniEVIE-4B-MLX-8bit` from the Hub, or convert your own checkpoint (see [Convert](#convert)).
+
+[Encode and score](#encode-and-score) and [Query gate](#query-gate) below show the API; [CHANGELOG.md](CHANGELOG.md) lists changes per release.
 
 ## Encode and score
 
