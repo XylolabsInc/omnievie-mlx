@@ -39,10 +39,10 @@ uv --version               # any uv; it fetches CPython 3.13 below (pyproject: r
 df -Pk . | awk 'NR==2 {print ($4 >= 8388608) ? "disk-ok" : "need 8 GiB"}'   # disk-ok; the 8-bit model is 4.8 GiB
 ```
 
-Install release v0.1.6. The pins are what uv resolved for macOS 15 arm64 and Python 3.13 on 2026-12-21:
+Install `main`. The pins are what uv resolved for macOS 15 arm64 and Python 3.13 on 2026-12-21:
 
 ```sh
-git clone --branch v0.1.6 --depth 1 https://github.com/XylolabsInc/omnievie-mlx
+git clone --depth 1 https://github.com/XylolabsInc/omnievie-mlx
 cd omnievie-mlx
 uv venv --python 3.13 .venv
 uv pip install --python .venv "mlx==0.33.0" "mlx-vlm==0.8.5" "transformers==5.27.1" -e .
