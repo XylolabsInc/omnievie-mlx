@@ -28,6 +28,28 @@ The 8-bit MLX export scored [80.10 nDCG@10](https://huggingface.co/Xylolabs/Omni
 
 <a id="install"></a>
 
+## How to start with agents
+
+Start Claude Code, Codex, Gemini CLI or another coding agent in an empty folder and paste this:
+
+```text
+Set up https://github.com/XylolabsInc/omnievie-mlx for me.
+1. Read its README.md and AGENTS.md, then follow "Quickstart (for agents)" in the README.
+2. Run the prerequisite checks and tell me what is missing before you install anything.
+3. Install the release its quickstart names.
+4. Run the smoke test. It should end with:
+   usage: convert.py [-h] --hf HF --out OUT [--q-bits {0,4,8}]
+5. Show me the real output, say whether it matches, and list what you installed and where.
+Ask me before you use sudo or download a model.
+```
+
+Then ask for what you need, for example:
+
+- "Download the 8-bit model and rank the images in a folder against a text query."
+- "Convert my own OmniEVIE checkpoint to 4 bits."
+
+Installing and testing need no model. Encoding needs a Mac with Apple Silicon and a 4.8 GiB download, and the agent asks before it downloads. [AGENTS.md](AGENTS.md) has the build, test and safety rules for working on the code.
+
 ## Quickstart (for agents)
 
 Model runs need Apple Silicon. The install, smoke test and tests also run on Linux x86_64 with `mlx[cpu]==0.33.0` in place of `mlx==0.33.0` and torch from `https://download.pytorch.org/whl/cpu`.
