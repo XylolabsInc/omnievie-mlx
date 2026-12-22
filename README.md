@@ -34,9 +34,9 @@ Start Claude Code, Codex, Gemini CLI or another coding agent in an empty folder 
 
 ```text
 Set up https://github.com/XylolabsInc/omnievie-mlx for me.
-1. Read its README.md and AGENTS.md, then follow "Quickstart (for agents)" in the README.
+1. Read its README.md and AGENTS.md on GitHub first; the quickstart clones the repository itself.
 2. Run the prerequisite checks and tell me what is missing before you install anything.
-3. Install the release its quickstart names.
+3. Follow "Quickstart (for agents)" in the README with the release it names.
 4. Run the smoke test. It should end with:
    usage: convert.py [-h] --hf HF --out OUT [--q-bits {0,4,8}]
 5. Show me the real output, say whether it matches, and list what you installed and where.
@@ -48,7 +48,7 @@ Then ask for what you need, for example:
 - "Download the 8-bit model and rank the images in a folder against a text query."
 - "Convert my own OmniEVIE checkpoint to 4 bits."
 
-Installing and testing need no model. Encoding needs a Mac with Apple Silicon and a 4.8 GiB download, and the agent asks before it downloads. [AGENTS.md](AGENTS.md) has the build, test and safety rules for working on the code.
+Installing and testing need no model. Encoding needs a Mac with Apple Silicon and a 4.8 GiB download, and the agent asks before it downloads. While cloning a release, git may warn that the tag "is not a commit"; that is harmless. [AGENTS.md](AGENTS.md) has the rules for working on the code.
 
 ## Quickstart (for agents)
 
