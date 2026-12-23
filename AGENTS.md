@@ -22,5 +22,5 @@ In the quickstart's environment, with the `video` extra and pytest installed as 
 ## Rules
 
 - Ask the user before you download a model: the 8-bit one is 4.8 GiB.
-- Loading a model needs Apple Silicon. On Linux only the install, `convert --help` and the tests run.
+- Use Apple Silicon to run a model; on a Linux CPU it works but takes minutes per query.
 - The version is set in one place, and a test compares it with the release tag. Change it only in a release commit.

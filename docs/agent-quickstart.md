@@ -22,7 +22,7 @@ Installing and testing need no model. Encoding needs a Mac with Apple Silicon an
 
 ## Steps
 
-Model runs need Apple Silicon. The install, smoke test and tests also run on Linux x86_64 with `mlx[cpu]==0.33.0` in place of `mlx==0.33.0` and torch from `https://download.pytorch.org/whl/cpu`.
+Use Apple Silicon for model runs; on a Linux CPU they work but are slow. The install, smoke test and tests also run on Linux x86_64 with `mlx[cpu]==0.33.0` in place of `mlx==0.33.0` and torch from `https://download.pytorch.org/whl/cpu`.
 
 ```sh
 uname -sm                  # Darwin arm64
@@ -60,13 +60,13 @@ Needs Apple Silicon:
 .venv/bin/python -c 'import mlx.core as mx; print(mx.default_device())'   # Device(gpu, 0)
 ```
 
-Then run the encode example at the top of the [README](../README.md) with `.venv/bin/python`. The first `OmniEVIEMLX.load` downloads 4.8 GiB.
+Then run the encode example at the top of the [README](../README.md) with `.venv/bin/python`. Loading the model needs torch and torchvision, so install the `video` extra as for the tests. The first `OmniEVIEMLX.load` downloads 4.8 GiB.
 
 Common failures:
 
 - `has no wheels with a matching platform tag` for `mlx` → macOS older than 15 or an Intel Mac; mlx 0.33.0 needs macOS 15+ on arm64.
 - `undefined symbol: _PyThreadState_UncheckedGet` from another Python's `libtorch_python.so` → unset the `LD_LIBRARY_PATH` and `PYTHONPATH` that point at it.
-- `ModuleNotFoundError: No module named 'torch'` → tests and video inputs need `-e ".[video]"`.
+- `Qwen3VLVideoProcessor requires PyTorch` from `OmniEVIEMLX.load`, or `ModuleNotFoundError: No module named 'torch'` → loading the model and running the tests need `-e ".[video]"`.
 - `ValueError: query gate requires the 64-dimensional head` → encode the query with `truncate_dim=64` before `gate.weights`.
 - `ValueError: source and output directories must be different` → pass `convert` an `--out` other than `--hf`.
 

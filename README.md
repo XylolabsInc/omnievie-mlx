@@ -14,7 +14,7 @@
   <a href="#install"><img src="https://img.shields.io/badge/docs-read-007ec6" alt="Documentation"></a>
 </p>
 
-Run OmniEVIE-4B retrieval on Apple Silicon with MLX and mlx-vlm. After [installing the package](#install), encode a text query as per-token vectors.
+Search text, images and video on Apple Silicon with the OmniEVIE-4B retrieval model, MLX and mlx-vlm. After [installing the package](#install), encode a text query as per-token vectors.
 
 ```sh
 python -c 'from omnievie_mlx import OmniEVIEMLX
@@ -28,17 +28,57 @@ The 8-bit MLX export scored [80.10 nDCG@10](https://huggingface.co/Xylolabs/Omni
 
 <a id="install"></a>
 
-## Quickstart
+## Quickstart for humans
 
-omnievie-mlx runs Tencent's OmniEVIE-4B retrieval model on a Mac with MLX. It turns text, images and video frames into one vector per token and scores a query against documents with MaxSim.
+You need a Mac with Apple Silicon, macOS 15 or newer, git (`xcode-select --install`) and about 10 GB of free disk space. Install [uv](https://docs.astral.sh/uv/) and the package:
 
-1. Use Python 3.13 or newer; the package needs mlx-vlm 0.8.1+ and transformers 5.13+.
-2. `pip install mlx-vlm "git+https://github.com/XylolabsInc/omnievie-mlx"` installs it. For video, install `"omnievie-mlx[video] @ git+https://github.com/XylolabsInc/omnievie-mlx"` instead, which adds torch and torchvision.
-3. Load `Xylolabs/OmniEVIE-4B-MLX-8bit` from the Hub, or convert your own checkpoint (see [Convert](#convert)).
+```sh
+curl -LsSf https://astral.sh/uv/install.sh | sh
+export PATH="$HOME/.local/bin:$PATH"
+uv venv --python 3.13 && . .venv/bin/activate
+uv pip install mlx-vlm "omnievie-mlx[video] @ git+https://github.com/XylolabsInc/omnievie-mlx@v0.1.6"
+```
 
-[Encode and score](#encode-and-score) and [Query gate](#query-gate) below show the API; [CHANGELOG.md](CHANGELOG.md) lists changes per release.
+Save this as `rank.py`:
 
-[docs/agent-quickstart.md](docs/agent-quickstart.md) has a prompt for coding agents, the host checks and the common failures.
+```python
+from omnievie_mlx import OmniEVIEMLX, maxsim
+
+model = OmniEVIEMLX.load("Xylolabs/OmniEVIE-4B-MLX-8bit")
+query = model.encode_query(["Which animal purrs?"])[0]
+docs = ["Cats purr when they are content.", "The train leaves at nine."]
+for text, vectors in zip(docs, model.encode_document(docs)):
+    print(round(maxsim(query, vectors).item(), 2), text)
+```
+
+Run it. The first run downloads the 4.8 GiB model:
+
+```sh
+python rank.py
+```
+
+```text
+10.69 Cats purr when they are content.
+4.81 The train leaves at nine.
+```
+
+The higher score is the better match. The last digits can differ on your Mac: we got these with MLX on a Linux CPU.
+
+[Encode and score](#encode-and-score) shows how to encode images, and [Convert](#convert) turns your own checkpoint into MLX weights. The `video` extra adds torch and torchvision, which the model's processor needs to load even for text. [CHANGELOG.md](CHANGELOG.md) lists the changes per release.
+
+## Quickstart for agents
+
+Start Claude Code, Codex or another coding agent in an empty folder and paste this:
+
+```text
+Set up https://github.com/XylolabsInc/omnievie-mlx for me.
+Read README.md, AGENTS.md and docs/agent-quickstart.md there first, then follow
+docs/agent-quickstart.md. Show me the real output of the smoke test. It should end with:
+usage: convert.py [-h] --hf HF --out OUT [--q-bits {0,4,8}]
+Ask me before you use sudo or download a model.
+```
+
+[docs/agent-quickstart.md](docs/agent-quickstart.md) has the host checks, install steps with fixed versions and fixes for common errors.
 
 ## Encode and score
 
