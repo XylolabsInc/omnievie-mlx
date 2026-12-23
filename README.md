@@ -14,27 +14,28 @@
   <a href="#install"><img src="https://img.shields.io/badge/docs-read-007ec6" alt="Documentation"></a>
 </p>
 
-Search text, images and video on Apple Silicon with the OmniEVIE-4B retrieval model, MLX and mlx-vlm. After [installing the package](#install), encode a text query as per-token vectors.
-
-```sh
-python -c 'from omnievie_mlx import OmniEVIEMLX
-model = OmniEVIEMLX.load("Xylolabs/OmniEVIE-4B-MLX-8bit")
-print(model.encode_query(["a red car"])[0].shape)'
-```
-
-The 8-bit MLX export scored [80.10 nDCG@10](https://huggingface.co/Xylolabs/OmniEVIE-4B-MLX-8bit/blob/bac7c503f0d23247eedc54bed22c7996ffba556c/BENCHMARKS.md#L8) on the ViDoRe V3 CS document retrieval split.
+Search text, images and video on Apple Silicon with the OmniEVIE-4B retrieval model, MLX and mlx-vlm. The 8-bit MLX export scored [80.10 nDCG@10](https://huggingface.co/Xylolabs/OmniEVIE-4B-MLX-8bit/blob/bac7c503f0d23247eedc54bed22c7996ffba556c/BENCHMARKS.md#L8) on the ViDoRe V3 CS document retrieval split.
 
 [Hugging Face collection](https://huggingface.co/collections/Xylolabs/omnievie-6b0a5bfe9598849affeaf295) · [Xylolabs](https://xylolabs.com)
 
+## Quickstart with agents
+
+```sh
+claude "Set up https://github.com/XylolabsInc/omnievie-mlx by following its docs/agent-quickstart.md"
+```
+
+Codex and other coding agents take the same text.
+
 <a id="install"></a>
 
-## Quickstart for humans
+## Slowstart for humans
 
 You need a Mac with Apple Silicon, macOS 15 or newer, git (`xcode-select --install`) and about 10 GB of free disk space. Install [uv](https://docs.astral.sh/uv/) and the package:
 
 ```sh
 curl -LsSf https://astral.sh/uv/install.sh | sh
 export PATH="$HOME/.local/bin:$PATH"
+mkdir omnievie && cd omnievie
 uv venv --python 3.13 && . .venv/bin/activate
 uv pip install mlx-vlm "omnievie-mlx[video] @ git+https://github.com/XylolabsInc/omnievie-mlx@v0.1.6"
 ```
@@ -65,20 +66,6 @@ python rank.py
 The higher score is the better match. The last digits can differ on your Mac: we got these with MLX on a Linux CPU.
 
 [Encode and score](#encode-and-score) shows how to encode images, and [Convert](#convert) turns your own checkpoint into MLX weights. The `video` extra adds torch and torchvision, which the model's processor needs to load even for text. [CHANGELOG.md](CHANGELOG.md) lists the changes per release.
-
-## Quickstart for agents
-
-Start Claude Code, Codex or another coding agent in an empty folder and paste this:
-
-```text
-Set up https://github.com/XylolabsInc/omnievie-mlx for me.
-Read README.md, AGENTS.md and docs/agent-quickstart.md there first, then follow
-docs/agent-quickstart.md. Show me the real output of the smoke test. It should end with:
-usage: convert.py [-h] --hf HF --out OUT [--q-bits {0,4,8}]
-Ask me before you use sudo or download a model.
-```
-
-[docs/agent-quickstart.md](docs/agent-quickstart.md) has the host checks, install steps with fixed versions and fixes for common errors.
 
 ## Encode and score
 
