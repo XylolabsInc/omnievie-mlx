@@ -20,11 +20,11 @@ Search text, images and video on Apple Silicon with the OmniEVIE-4B retrieval mo
 
 ## Quickstart with agents
 
-```sh
-claude "Set up https://github.com/XylolabsInc/omnievie-mlx by following its docs/agent-quickstart.md"
-```
+Give your coding agent this prompt:
 
-Codex and other coding agents take the same text.
+```text
+Set up https://github.com/XylolabsInc/omnievie-mlx by following its docs/agent-quickstart.md
+```
 
 <a id="install"></a>
 
